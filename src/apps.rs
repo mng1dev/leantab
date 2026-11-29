@@ -2,6 +2,8 @@ use objc2::AnyThread;
 use objc2::rc::Retained;
 use objc2::runtime::AnyObject;
 use objc2_app_kit::{NSApplicationActivationPolicy, NSImage, NSRunningApplication, NSWorkspace};
+use objc2_application_services::{AXError, AXUIElement};
+use objc2_core_foundation::{CFArray, CFBoolean, CFRetained, CFString, CFType, Type};
 use objc2_core_image::{CIContext, CIFilter, CIImage};
 use objc2_foundation::{NSNumber, NSObjectNSKeyValueCoding, NSString};
 use std::collections::HashMap;
@@ -72,6 +74,50 @@ pub fn running_apps(
 
 pub fn running_app(pid: i32) -> Option<Retained<NSRunningApplication>> {
     NSRunningApplication::runningApplicationWithProcessIdentifier(pid)
+}
+
+/// Restores every minimized window belonging to the selected application.
+pub fn restore_minimized_windows(pid: i32) -> usize {
+    let application = unsafe { AXUIElement::new_application(pid) };
+    let Some(windows) = (unsafe {
+        copy_ax_attribute::<CFArray<AXUIElement>>(&application, &CFString::from_str("AXWindows"))
+    }) else {
+        return 0;
+    };
+    let minimized = CFString::from_str("AXMinimized");
+    let mut restored = 0;
+
+    for window in windows.iter() {
+        let is_minimized = unsafe { copy_ax_attribute::<CFBoolean>(&window, &minimized) }
+            .is_some_and(|value| value.as_bool());
+        if is_minimized {
+            let false_value = CFBoolean::new(false);
+            let error = unsafe { window.set_attribute_value(&minimized, as_cf_type(false_value)) };
+            if error == AXError::Success {
+                restored += 1;
+            }
+        }
+    }
+    restored
+}
+
+/// Copies a retained Accessibility attribute and casts it to its expected CoreFoundation type.
+unsafe fn copy_ax_attribute<T: Type>(
+    element: &AXUIElement,
+    attribute: &CFString,
+) -> Option<CFRetained<T>> {
+    let mut value: *const CFType = std::ptr::null();
+    let output = std::ptr::NonNull::new(&mut value)?;
+    let error = unsafe { element.copy_attribute_value(attribute, output) };
+    if error != AXError::Success {
+        return None;
+    }
+    let value = std::ptr::NonNull::new(value.cast_mut())?;
+    Some(unsafe { CFRetained::from_raw(value.cast::<T>()) })
+}
+
+fn as_cf_type<T: Type>(value: &T) -> &CFType {
+    unsafe { &*(std::ptr::from_ref(value).cast::<CFType>()) }
 }
 
 fn grayscale_icon(icon: &NSImage) -> Retained<NSImage> {

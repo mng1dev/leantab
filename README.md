@@ -18,7 +18,7 @@ Monogram mode replaces icons with app abbreviations. You can also use a grid.
 
 ## Features
 
-- LeanTab intercepts `Cmd+Tab`. Releasing `Cmd` activates the selected app.
+- LeanTab intercepts `Cmd+Tab`. Releasing `Cmd` activates the selected app and restores its minimized windows.
 - LeanTab orders apps by recent use and updates that order while it runs.
 - The borderless panel does not take focus. It appears across Spaces and over fullscreen apps.
 - The vertical list uses small grayscale icons, monospace labels, selection markers, and number hints.
@@ -189,7 +189,7 @@ Run `leantab --help` to see the CLI options.
 ## Current limitations
 
 - LeanTab starts with an empty MRU history and learns it from frontmost-app changes. It does not save the history across restarts.
-- LeanTab switches apps, not individual windows. It does not enumerate windows through Accessibility.
+- LeanTab switches apps, not individual windows. It has no per-window selection UI.
 - Until MRU history is established, LeanTab uses the order returned by `NSWorkspace`.
 - Secure Input and permission changes can interfere with global event taps. LeanTab re-enables disabled taps, but you may need to restart it after changing permissions.
 - The packaging script ad-hoc signs the app. Distribution to other Macs requires a Developer ID signature and notarization.

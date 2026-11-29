@@ -244,7 +244,11 @@ impl Controller {
         };
         self.hide();
         if let Some(app) = apps::running_app(pid) {
+            if app.isHidden() {
+                app.unhide();
+            }
             app.activateWithOptions(NSApplicationActivationOptions::ActivateAllWindows);
+            apps::restore_minimized_windows(pid);
             self.remember(pid);
         }
     }
