@@ -1,0 +1,53 @@
+# LeanTab's built-in terminal-inspired theme.
+# Copy this file to ~/.config/leantab/theme.toml and edit it while LeanTab runs.
+
+[window]
+background = "#181920"
+border_color = "#7AA2F7"
+border_width = 2.0
+corner_radius = 0.0
+padding = 12.0
+width = 520.0
+header_height = 28.0
+
+[font]
+# Use "System" for Apple's system font, or an installed family such as
+# "JetBrains Mono". Weights: light, regular, medium, semibold, bold, heavy.
+family = "JetBrains Mono"
+size = 13.0
+weight = "medium"
+
+[item]
+# "list" is a compact vertical list; "grid" restores the icon grid.
+layout = "list"
+# "grayscale" removes icon color, "native" preserves it, "monogram" uses
+# typographic tokens such as TE and VSC, and "none" hides identities.
+icon_style = "grayscale"
+width = 112.0 # Grid only
+height = 30.0
+spacing = 2.0
+icon_size = 16.0
+icon_opacity = 0.6 # Unselected grayscale icons; selected icons use 1.0
+label_height = 18.0
+background = "#181920"
+border_color = "#181920"
+border_width = 0.0
+corner_radius = 0.0
+label_color = "#C0CAF5"
+glyph_color = "#C0CAF5"
+glyph_size = 12.0
+hidden_opacity = 0.5
+max_columns = 5 # Grid only
+max_rows = 10 # List only
+
+[item.selected]
+background = "#292E42"
+border_color = "#7AA2F7"
+border_width = 1.0
+label_color = "#FFFFFF"
+glyph_color = "#7AA2F7"
+
+[header]
+text_color = "#565F89"
+accent_color = "#7AA2F7"
+empty_color = "#F7768E"
