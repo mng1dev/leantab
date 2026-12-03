@@ -247,8 +247,9 @@ impl Controller {
             if app.isHidden() {
                 app.unhide();
             }
-            app.activateWithOptions(NSApplicationActivationOptions::ActivateAllWindows);
+            // Deminiaturize before activating so AppKit brings the restored windows forward.
             apps::restore_minimized_windows(pid);
+            app.activateWithOptions(NSApplicationActivationOptions::ActivateAllWindows);
             self.remember(pid);
         }
     }

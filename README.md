@@ -49,6 +49,8 @@ macOS will request Accessibility permission. If LeanTab cannot create the event 
 
 Changing the binary's path can make macOS treat it as a different permission client. Run the installed `.app` instead of alternating between that bundle and `cargo run`.
 
+Local builds use an ad-hoc signature with a stable identifier-based requirement, so Accessibility and Input Monitoring grants survive subsequent rebuilds. If you installed an older version, remove and re-add LeanTab in both permission lists once after upgrading. To package with a certificate instead, set `LEANTAB_SIGNING_IDENTITY` to its Keychain identity before running `make app` or `make install`.
+
 ### Launch at login
 
 ```sh
@@ -192,7 +194,7 @@ Run `leantab --help` to see the CLI options.
 - LeanTab switches apps, not individual windows. It has no per-window selection UI.
 - Until MRU history is established, LeanTab uses the order returned by `NSWorkspace`.
 - Secure Input and permission changes can interfere with global event taps. LeanTab re-enables disabled taps, but you may need to restart it after changing permissions.
-- The packaging script ad-hoc signs the app. Distribution to other Macs requires a Developer ID signature and notarization.
+- The default packaging script uses a local ad-hoc signature. Distribution to other Macs requires a Developer ID signature and notarization.
 
 ## Project layout
 

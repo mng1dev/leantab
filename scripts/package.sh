@@ -36,7 +36,15 @@ cat > "$CONTENTS/Info.plist" <<PLIST
 PLIST
 
 if command -v codesign >/dev/null 2>&1; then
-  codesign --force --deep --sign - "$APP" >/dev/null
+  if [[ -n "${LEANTAB_SIGNING_IDENTITY:-}" && "${LEANTAB_SIGNING_IDENTITY}" != "-" ]]; then
+    # Developer ID and other certificate identities have stable requirements by default.
+    codesign --force --deep --sign "$LEANTAB_SIGNING_IDENTITY" "$APP" >/dev/null
+  else
+    # A default ad-hoc signature is pinned to the binary's cdhash, so every rebuild
+    # invalidates TCC grants. Keep the local development identity stable instead.
+    codesign --force --deep --sign - --identifier dev.mng1.leantab \
+      -r='designated => identifier "dev.mng1.leantab"' "$APP" >/dev/null
+  fi
 fi
 
 echo "Built $APP"

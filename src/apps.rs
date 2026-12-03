@@ -79,22 +79,35 @@ pub fn running_app(pid: i32) -> Option<Retained<NSRunningApplication>> {
 /// Restores every minimized window belonging to the selected application.
 pub fn restore_minimized_windows(pid: i32) -> usize {
     let application = unsafe { AXUIElement::new_application(pid) };
-    let Some(windows) = (unsafe {
+    let windows = match unsafe {
         copy_ax_attribute::<CFArray<AXUIElement>>(&application, &CFString::from_str("AXWindows"))
-    }) else {
-        return 0;
+    } {
+        Ok(windows) => windows,
+        Err(error) => {
+            eprintln!("leantab: could not inspect windows for process {pid}: {error:?}");
+            return 0;
+        }
     };
     let minimized = CFString::from_str("AXMinimized");
     let mut restored = 0;
 
-    for window in windows.iter() {
-        let is_minimized = unsafe { copy_ax_attribute::<CFBoolean>(&window, &minimized) }
-            .is_some_and(|value| value.as_bool());
+    for (index, window) in windows.iter().enumerate() {
+        let is_minimized = match unsafe { copy_ax_attribute::<CFBoolean>(&window, &minimized) } {
+            Ok(value) => value.as_bool(),
+            Err(error) => {
+                eprintln!(
+                    "leantab: could not inspect minimized state for process {pid}, window {index}: {error:?}"
+                );
+                continue;
+            }
+        };
         if is_minimized {
             let false_value = CFBoolean::new(false);
             let error = unsafe { window.set_attribute_value(&minimized, as_cf_type(false_value)) };
             if error == AXError::Success {
                 restored += 1;
+            } else {
+                eprintln!("leantab: could not restore process {pid}, window {index}: {error:?}");
             }
         }
     }
@@ -105,15 +118,15 @@ pub fn restore_minimized_windows(pid: i32) -> usize {
 unsafe fn copy_ax_attribute<T: Type>(
     element: &AXUIElement,
     attribute: &CFString,
-) -> Option<CFRetained<T>> {
+) -> Result<CFRetained<T>, AXError> {
     let mut value: *const CFType = std::ptr::null();
-    let output = std::ptr::NonNull::new(&mut value)?;
+    let output = std::ptr::NonNull::new(&mut value).ok_or(AXError::Failure)?;
     let error = unsafe { element.copy_attribute_value(attribute, output) };
     if error != AXError::Success {
-        return None;
+        return Err(error);
     }
-    let value = std::ptr::NonNull::new(value.cast_mut())?;
-    Some(unsafe { CFRetained::from_raw(value.cast::<T>()) })
+    let value = std::ptr::NonNull::new(value.cast_mut()).ok_or(AXError::Failure)?;
+    Ok(unsafe { CFRetained::from_raw(value.cast::<T>()) })
 }
 
 fn as_cf_type<T: Type>(value: &T) -> &CFType {
