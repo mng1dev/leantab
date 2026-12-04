@@ -1,0 +1,48 @@
+# A compact Nord palette with a text-only grid and no app icons.
+# Preview with: leantab --preview --theme themes/nord.toml
+
+[window]
+background = "#2E3440F5"
+border_color = "#4C566A"
+border_width = 1.0
+corner_radius = 12.0
+padding = 14.0
+width = 620.0
+header_height = 30.0
+
+[font]
+family = "System"
+size = 14.0
+weight = "medium"
+
+[item]
+layout = "grid"
+icon_style = "none"
+width = 136.0
+height = 46.0
+spacing = 8.0
+icon_size = 16.0
+icon_opacity = 1.0
+label_height = 20.0
+background = "#3B4252"
+border_color = "#3B4252"
+border_width = 1.0
+corner_radius = 8.0
+label_color = "#D8DEE9"
+glyph_color = "#88C0D0"
+glyph_size = 12.0
+hidden_opacity = 0.45
+max_columns = 4
+max_rows = 10
+
+[item.selected]
+background = "#5E81AC"
+border_color = "#88C0D0"
+border_width = 1.0
+label_color = "#ECEFF4"
+glyph_color = "#ECEFF4"
+
+[header]
+text_color = "#81A1C1"
+accent_color = "#88C0D0"
+empty_color = "#BF616A"

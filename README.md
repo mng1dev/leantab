@@ -16,6 +16,21 @@ Monogram mode replaces icons with app abbreviations. You can also use a grid.
 | --- | --- |
 | ![LeanTab with typographic monograms](images/leantab-monogram.png) | ![LeanTab's optional grid layout](images/leantab-grid.png) |
 
+### Theme presets
+
+The same panel can take on a completely different look with a theme file. These complete presets are included in the repository.
+
+| [macOS-inspired](themes/macos.toml) | [Solarized Light](themes/solarized-light.toml) | [Nord](themes/nord.toml) |
+| --- | --- | --- |
+| ![LeanTab's macOS-inspired preset with native icons in a rounded dark grid](images/leantab-theme-macos.png) | ![LeanTab's Solarized Light preset with native icons and a blue selection row](images/leantab-theme-solarized-light.png) | ![LeanTab's Nord preset with a compact text-only blue grid](images/leantab-theme-nord.png) |
+| Native icons, a system font, and a rounded grid reminiscent of the stock macOS switcher. | A warm light list with native icons and blue accents. | A compact, icon-free grid using the Nord color palette. |
+
+Preview a preset without installing the global shortcut.
+
+```sh
+cargo run -- --preview --theme themes/macos.toml
+```
+
 ## Features
 
 - LeanTab intercepts `Cmd+Tab`. Releasing `Cmd` activates the selected app and restores its minimized windows.

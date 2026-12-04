@@ -1,0 +1,48 @@
+# Solarized Light with native icons and softly rounded list rows.
+# Preview with: leantab --preview --theme themes/solarized-light.toml
+
+[window]
+background = "#FDF6E3F2"
+border_color = "#93A1A1"
+border_width = 1.0
+corner_radius = 14.0
+padding = 12.0
+width = 560.0
+header_height = 28.0
+
+[font]
+family = "System"
+size = 14.0
+weight = "regular"
+
+[item]
+layout = "list"
+icon_style = "native"
+width = 112.0
+height = 36.0
+spacing = 4.0
+icon_size = 22.0
+icon_opacity = 1.0
+label_height = 20.0
+background = "#FDF6E300"
+border_color = "#FDF6E300"
+border_width = 0.0
+corner_radius = 8.0
+label_color = "#586E75"
+glyph_color = "#268BD2"
+glyph_size = 12.0
+hidden_opacity = 0.45
+max_columns = 5
+max_rows = 8
+
+[item.selected]
+background = "#EEE8D5"
+border_color = "#268BD2"
+border_width = 1.0
+label_color = "#002B36"
+glyph_color = "#268BD2"
+
+[header]
+text_color = "#657B83"
+accent_color = "#268BD2"
+empty_color = "#DC322F"
