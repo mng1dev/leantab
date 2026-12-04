@@ -18,12 +18,12 @@ Monogram mode replaces icons with app abbreviations. You can also use a grid.
 
 ### Theme presets
 
-The same panel can take on a completely different look with a theme file. These complete presets are included in the repository.
+A theme file can change the panel's whole look. These complete presets are included in the repository.
 
 | [macOS-inspired](themes/macos.toml) | [Solarized Light](themes/solarized-light.toml) | [Nord](themes/nord.toml) |
 | --- | --- | --- |
 | ![LeanTab's macOS-inspired preset with native icons in a rounded dark grid](images/leantab-theme-macos.png) | ![LeanTab's Solarized Light preset with native icons and a blue selection row](images/leantab-theme-solarized-light.png) | ![LeanTab's Nord preset with a compact text-only blue grid](images/leantab-theme-nord.png) |
-| Native icons, a system font, and a rounded grid reminiscent of the stock macOS switcher. | A warm light list with native icons and blue accents. | A compact, icon-free grid using the Nord color palette. |
+| Native icons, a system font, and a rounded grid like the stock macOS switcher. | A warm light list with native icons and blue accents. | A compact, icon-free grid using the Nord color palette. |
 
 Preview a preset without installing the global shortcut.
 
@@ -207,7 +207,7 @@ Run `leantab --help` to see the CLI options.
 
 - LeanTab starts with an empty MRU history and learns it from frontmost-app changes. It does not save the history across restarts.
 - LeanTab switches apps, not individual windows. It has no per-window selection UI.
-- Until MRU history is established, LeanTab uses the order returned by `NSWorkspace`.
+- Until LeanTab builds its MRU history, it uses the order returned by `NSWorkspace`.
 - Secure Input and permission changes can interfere with global event taps. LeanTab re-enables disabled taps, but you may need to restart it after changing permissions.
 - The default packaging script uses a local ad-hoc signature. Distribution to other Macs requires a Developer ID signature and notarization.
 
